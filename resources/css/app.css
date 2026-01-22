@@ -1,0 +1,534 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* Font Faces */
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* Enable dark mode with class selector */
+@variant dark (&:where(.dark, .dark *));
+
+/* TailwindCSS v4 Theme Configuration */
+@theme {
+  /* Custom Colors */
+  --color-primary: #111827;
+  --color-primary-light: #1e293b;
+  --color-secondary: #64748b;
+  --color-secondary-light: #94a3b8;
+  --color-background: #f8fafc;
+  --color-background-dark: #1a1a1a;
+  --color-border: #e5e7eb;
+  --color-border-dark: #404040;
+
+  /* Custom Fonts */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-impact: Impact, 'Arial Black', sans-serif;
+
+  /* Custom Letter Spacing */
+  --tracking-ultra: 0.3em;
+
+  /* Custom Animations */
+  --animate-fade-in: fadeIn 0.3s ease-out forwards;
+  --animate-slide-up: slideUp 0.6s ease-out forwards;
+  --animate-pulse-slow: pulse 2s ease-in-out infinite;
+}
+
+
+
+/* CSS Variables for fallback */
+:root {
+  --primary: #111827;
+  --secondary: #64748b;
+  --background: #f8fafc;
+  --border: #e5e7eb;
+}
+
+/* Global Styles */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--background);
+  color: var(--primary);
+}
+
+/* Impact Font */
+.font-impact {
+  font-family: Impact, 'Arial Black', sans-serif;
+}
+
+/* Text Color Utilities - explicit definitions for custom colors */
+.text-primary {
+  color: #111827;
+}
+
+.text-secondary {
+  color: #64748b;
+}
+
+/* Background Color Utilities */
+.bg-primary {
+  background-color: #111827;
+}
+
+.bg-secondary {
+  background-color: #64748b;
+}
+
+.bg-background {
+  background-color: #f8fafc;
+}
+
+/* Border Color Utilities */
+.border-primary {
+  border-color: #111827;
+}
+
+.border-secondary {
+  border-color: #64748b;
+}
+
+.border-border {
+  border-color: #e5e7eb;
+}
+
+/* Hover State Utilities */
+.hover\:text-primary:hover {
+  color: #111827;
+}
+
+.hover\:text-white:hover {
+  color: white;
+}
+
+.hover\:bg-primary:hover {
+  background-color: #111827;
+}
+
+.hover\:border-primary:hover {
+  border-color: #111827;
+}
+
+/* Group Hover Utilities */
+.group:hover .group-hover\:text-white {
+  color: white;
+}
+
+.group:hover .group-hover\:bg-primary {
+  background-color: #111827;
+}
+
+.group:hover .group-hover\:border-primary {
+  border-color: #111827;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Fix for header FOUC/Flash */
+.no-header-anim header {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Animation Classes */
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Component Styles */
+.modern-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modern-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.product-card {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.product-card img {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  background: #111827;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  transition: all 0.3s;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  border: 2px solid #111827;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  background: #111827;
+  color: white;
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Hide number input spinners (for quantity inputs with custom +/- buttons) */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Form Inputs */
+.form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #e5e7eb;
+  background: white;
+  color: #111827;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 3px rgba(17, 24, 39, 0.1);
+}
+
+/* Text Utilities */
+.text-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.tracking-ultra {
+  letter-spacing: 0.3em;
+}
+
+/* Heading Utilities */
+.heading-lg {
+  font-family: Impact, 'Arial Black', sans-serif;
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  color: #111827;
+}
+
+/* Background Pattern */
+.bg-pattern {
+  background-image: linear-gradient(#f1f3f5 1px, transparent 1px),
+    linear-gradient(90deg, #f1f3f5 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.65;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(17, 24, 39, 0.3);
+  border-radius: 50%;
+  border-top-color: #111827;
+  animation: rotate 1s ease-in-out infinite;
+}
+
+/* Page transitions */
+.page-transition {
+  opacity: 1;
+}
+
+/* Selection */
+::selection {
+  background-color: #111827;
+  color: white;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #111827;
+}
+
+/* Thumbnail reel scrollbar - expand on hover without layout shift */
+#thumbnail-reel::-webkit-scrollbar {
+  height: 6px;
+  /* Always reserve 6px to prevent layout shift */
+}
+
+#thumbnail-reel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#thumbnail-reel::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  /* Subtle when not hovered */
+  border-radius: 3px;
+  border: 1.5px solid transparent;
+  /* Creates visual 3px thumb */
+  background-clip: padding-box;
+  transition: background 0.3s ease, border-width 0.3s ease;
+}
+
+#thumbnail-reel:hover::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.8);
+  /* More visible on hover */
+  border: 0px solid transparent;
+  /* Full 6px thumb on hover */
+  background-clip: padding-box;
+}
+
+
+
+/* Sticky Footer Animations */
+@keyframes footerFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes footerFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes footerPulse {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes footerGlow {
+
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes lineExpand {
+  0% {
+    transform: scaleX(0);
+  }
+
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* Footer utility classes */
+.sticky-footer-container {
+  position: relative;
+  clip-path: polygon(0% 0, 100% 0%, 100% 100%, 0 100%);
+}
+
+.footer-animate-in {
+  animation: footerFadeInUp 0.8s ease-out forwards;
+}
+
+.footer-animate-left {
+  animation: footerFadeInLeft 0.6s ease-out forwards;
+}
+
+.footer-bg-glow-primary {
+  animation: footerPulse 4s ease-in-out infinite;
+  background: rgba(17, 24, 39, 0.05);
+}
+
+.footer-bg-glow-secondary {
+  animation: footerGlow 5s ease-in-out infinite 1s;
+  background: rgba(100, 116, 139, 0.05);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .page-transition,
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
